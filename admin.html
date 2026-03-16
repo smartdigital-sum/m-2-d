@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Panel — Springfield Academy</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="admin.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+</head>
+<body class="admin-body">
+
+  <!-- ── Login Modal ──────────────────────────────── -->
+  <div id="loginModal" class="login-modal">
+    <div class="login-box">
+      <div class="login-logo">
+        <div class="login-logo-icon"><i class="fas fa-graduation-cap"></i></div>
+        <div class="login-logo-text">
+          <strong>Springfield Academy</strong>
+          <span>Admin Portal</span>
+        </div>
+      </div>
+      <div class="login-header">
+        <h2>Welcome Back</h2>
+        <p>Sign in to manage your school's content</p>
+      </div>
+      <form id="loginForm" onsubmit="handleLogin(event)">
+        <div class="form-group">
+          <label for="adminUsername">Username</label>
+          <input type="text" id="adminUsername" placeholder="Enter username" required autocomplete="username" />
+        </div>
+        <div class="form-group">
+          <label for="adminPassword">Password</label>
+          <input type="password" id="adminPassword" placeholder="Enter password" required autocomplete="current-password"
+                 onkeydown="if(event.key==='Enter') document.getElementById('loginForm').requestSubmit()" />
+        </div>
+        <div id="loginError" class="login-error" style="display:none;"></div>
+        <button type="submit" class="btn btn-primary btn-block" style="margin-top:8px;">
+          <i class="fas fa-sign-in-alt"></i> Sign In
+        </button>
+        <p class="login-hint">Default credentials: <strong>admin</strong> / <strong>admin123</strong></p>
+      </form>
+    </div>
+  </div>
+
+  <!-- ── Admin Dashboard ──────────────────────────── -->
+  <div id="adminDashboard" class="admin-dashboard" style="display:none;">
+
+    <!-- Sidebar -->
+    <aside class="admin-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-header-icon"><i class="fas fa-graduation-cap"></i></div>
+        <div class="sidebar-header-text">
+          <strong>Springfield</strong>
+          <span>Admin Panel</span>
+        </div>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="sidebar-section-label">Main</div>
+        <ul>
+          <li><a href="#dashboard" class="active" onclick="showSection('dashboard'); return false;"><i class="fas fa-tachometer-alt"></i><span>Dashboard</span></a></li>
+        </ul>
+        <div class="sidebar-section-label">Manage</div>
+        <ul>
+          <li><a href="#notices" onclick="showSection('notices'); return false;"><i class="fas fa-bullhorn"></i><span>Notices</span></a></li>
+          <li><a href="#results" onclick="showSection('results'); return false;"><i class="fas fa-chart-bar"></i><span>Results</span></a></li>
+          <li><a href="#teachers" onclick="showSection('teachers'); return false;"><i class="fas fa-chalkboard-teacher"></i><span>Teachers</span></a></li>
+          <li><a href="#classes" onclick="showSection('classes'); return false;"><i class="fas fa-school"></i><span>Classes</span></a></li>
+        </ul>
+        <div class="sidebar-section-label">Communications</div>
+        <ul>
+          <li>
+            <a href="#messages" onclick="showSection('messages'); return false;">
+              <i class="fas fa-envelope"></i><span>Messages</span>
+              <span id="messageBadge" class="badge" style="display:none;">0</span>
+            </a>
+          </li>
+        </ul>
+        <div class="sidebar-section-label">System</div>
+        <ul>
+          <li><a href="#settings" onclick="showSection('settings'); return false;"><i class="fas fa-cog"></i><span>Settings</span></a></li>
+          <li><a href="#" onclick="resetToSeedData(); return false;" style="color:rgba(245,158,11,0.8);"><i class="fas fa-undo"></i><span>Reset Data</span></a></li>
+        </ul>
+      </nav>
+      <div class="sidebar-footer">
+        <a href="index.html" class="btn btn-secondary btn-sm"><i class="fas fa-arrow-left"></i><span> Website</span></a>
+        <button onclick="logout()" class="btn btn-danger btn-sm"><i class="fas fa-sign-out-alt"></i><span> Logout</span></button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="admin-main">
+      <header class="admin-header">
+        <div>
+          <h1 id="pageTitle">Dashboard</h1>
+          <p class="admin-breadcrumb">Springfield Academy &rsaquo; <span id="pageBreadcrumb">Dashboard</span></p>
+        </div>
+        <div class="admin-user">
+          <div class="admin-user-info" style="text-align:right;">
+            <strong id="adminName">Administrator</strong>
+            <span>Admin</span>
+          </div>
+          <div class="admin-user-avatar"><i class="fas fa-user-shield"></i></div>
+        </div>
+      </header>
+
+      <div class="admin-content">
+
+        <!-- ── DASHBOARD ── -->
+        <section id="section-dashboard" class="admin-section">
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-icon"><i class="fas fa-bullhorn"></i></div>
+              <div class="stat-info"><span class="stat-value" id="totalNotices">0</span><span class="stat-label">Total Notices</span></div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon"><i class="fas fa-user-graduate"></i></div>
+              <div class="stat-info"><span class="stat-value" id="totalStudents">0</span><span class="stat-label">Result Records</span></div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon"><i class="fas fa-chalkboard-teacher"></i></div>
+              <div class="stat-info"><span class="stat-value" id="totalTeachers">0</span><span class="stat-label">Teachers</span></div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon"><i class="fas fa-envelope"></i></div>
+              <div class="stat-info"><span class="stat-value" id="totalMessages">0</span><span class="stat-label">Messages</span></div>
+            </div>
+          </div>
+
+          <div class="dashboard-grid">
+            <div class="dashboard-card">
+              <div class="dashboard-card-header">
+                <h3>Recent Notices</h3>
+                <button onclick="showSection('notices')" class="btn btn-primary btn-sm">View All</button>
+              </div>
+              <div id="recentNotices" class="recent-list"></div>
+            </div>
+            <div class="dashboard-card">
+              <div class="dashboard-card-header"><h3>Quick Actions</h3></div>
+              <div class="quick-actions">
+                <button onclick="showSection('notices'); openModal('addNoticeModal')" class="action-btn">
+                  <i class="fas fa-plus-circle"></i><span>Add Notice</span>
+                </button>
+                <button onclick="showSection('results'); openModal('addResultModal')" class="action-btn">
+                  <i class="fas fa-chart-line"></i><span>Add Result</span>
+                </button>
+                <button onclick="showSection('teachers'); openModal('addTeacherModal')" class="action-btn">
+                  <i class="fas fa-user-plus"></i><span>Add Teacher</span>
+                </button>
+                <button onclick="showSection('classes'); openModal('addClassModal')" class="action-btn">
+                  <i class="fas fa-school"></i><span>Add Class</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ── NOTICES ── -->
+        <section id="section-notices" class="admin-section" style="display:none;">
+          <div class="section-toolbar">
+            <button onclick="openModal('addNoticeModal')" class="btn btn-primary"><i class="fas fa-plus"></i> Add Notice</button>
+          </div>
+          <div class="data-table-container">
+            <table class="data-table">
+              <thead>
+                <tr><th>Title</th><th>Category</th><th>Date</th><th>Priority</th><th>Actions</th></tr>
+              </thead>
+              <tbody id="noticesTableBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- ── RESULTS ── -->
+        <section id="section-results" class="admin-section" style="display:none;">
+          <div class="section-toolbar">
+            <button onclick="openModal('addResultModal')" class="btn btn-primary"><i class="fas fa-plus"></i> Add Result</button>
+            <input type="text" id="resultSearch" placeholder="Search by student ID or name…" onkeyup="filterResults()" />
+          </div>
+          <div class="data-table-container">
+            <table class="data-table">
+              <thead>
+                <tr><th>Student ID</th><th>Name</th><th>Class</th><th>Exam</th><th>Grade</th><th>Percentage</th><th>Actions</th></tr>
+              </thead>
+              <tbody id="resultsTableBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- ── TEACHERS ── -->
+        <section id="section-teachers" class="admin-section" style="display:none;">
+          <div class="section-toolbar">
+            <button onclick="openModal('addTeacherModal')" class="btn btn-primary"><i class="fas fa-plus"></i> Add Teacher</button>
+          </div>
+          <div class="cards-grid" id="teachersAdminGrid"></div>
+        </section>
+
+        <!-- ── CLASSES ── -->
+        <section id="section-classes" class="admin-section" style="display:none;">
+          <div class="section-toolbar">
+            <button onclick="openModal('addClassModal')" class="btn btn-primary"><i class="fas fa-plus"></i> Add Class</button>
+          </div>
+          <div class="cards-grid" id="classesAdminGrid"></div>
+        </section>
+
+        <!-- ── MESSAGES ── -->
+        <section id="section-messages" class="admin-section" style="display:none;">
+          <div class="messages-container" id="messagesContainer"></div>
+        </section>
+
+        <!-- ── SETTINGS ── -->
+        <section id="section-settings" class="admin-section" style="display:none;">
+          <div class="settings-grid">
+            <div class="settings-card">
+              <h3><i class="fas fa-key" style="color:var(--blue);margin-right:8px;"></i>Change Password</h3>
+              <form id="changePasswordForm" onsubmit="handleChangePassword(event)">
+                <div class="form-group"><label>Current Password</label><input type="password" id="currentPassword" required /></div>
+                <div class="form-group"><label>New Password</label><input type="password" id="newPassword" required /></div>
+                <div class="form-group"><label>Confirm New Password</label><input type="password" id="confirmPassword" required /></div>
+                <button type="submit" class="btn btn-primary"><i class="fas fa-save"></i> Change Password</button>
+              </form>
+            </div>
+            <div class="settings-card">
+              <h3><i class="fas fa-school" style="color:var(--blue);margin-right:8px;"></i>School Information</h3>
+              <form id="schoolInfoForm" onsubmit="handleSaveSchoolInfo(event)">
+                <div class="form-group"><label>School Name</label><input type="text" id="schoolName" /></div>
+                <div class="form-group"><label>Address</label><textarea id="schoolAddress" rows="3"></textarea></div>
+                <div class="form-group"><label>Phone</label><input type="text" id="schoolPhone" /></div>
+                <div class="form-group"><label>Email</label><input type="email" id="schoolEmail" /></div>
+                <button type="submit" class="btn btn-primary"><i class="fas fa-save"></i> Save Changes</button>
+              </form>
+            </div>
+          </div>
+        </section>
+
+      </div><!-- /.admin-content -->
+    </main>
+  </div>
+
+  <!-- ── MODALS ───────────────────────────────────── -->
+
+  <!-- Add/Edit Notice -->
+  <div id="addNoticeModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="noticeModalTitle">Add Notice</h3>
+        <button onclick="closeModal('addNoticeModal')" class="modal-close">&times;</button>
+      </div>
+      <form id="noticeForm" onsubmit="handleNoticeSubmit(event)">
+        <input type="hidden" id="noticeId" />
+        <div class="form-group"><label>Title</label><input type="text" id="noticeTitle" required /></div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Category</label>
+            <select id="noticeCategory" required>
+              <option value="General">General</option>
+              <option value="Academic">Academic</option>
+              <option value="Examination">Examination</option>
+              <option value="Event">Event</option>
+              <option value="Holiday">Holiday</option>
+              <option value="Urgent">Urgent</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Priority</label>
+            <select id="noticePriority" required>
+              <option value="Low">Low</option>
+              <option value="Medium">Medium</option>
+              <option value="High">High</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group"><label>Content</label><textarea id="noticeContent" rows="5" required></textarea></div>
+        <div class="modal-actions">
+          <button type="button" onclick="closeModal('addNoticeModal')" class="btn btn-secondary">Cancel</button>
+          <button type="submit" class="btn btn-primary"><i class="fas fa-save"></i> Save Notice</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Add/Edit Result -->
+  <div id="addResultModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="resultModalTitle">Add Result</h3>
+        <button onclick="closeModal('addResultModal')" class="modal-close">&times;</button>
+      </div>
+      <form id="resultForm" onsubmit="handleResultSubmit(event)">
+        <input type="hidden" id="resultId" />
+        <div class="form-row">
+          <div class="form-group"><label>Student ID</label><input type="text" id="resultStudentId" placeholder="SA2024001" required /></div>
+          <div class="form-group"><label>Student Name</label><input type="text" id="resultStudentName" required /></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Class</label>
+            <select id="resultClass" required>
+              <option value="">Select Class</option>
+              <option>Class 1</option><option>Class 2</option><option>Class 3</option><option>Class 4</option>
+              <option>Class 5</option><option>Class 6</option><option>Class 7</option><option>Class 8</option>
+              <option>Class 9</option><option>Class 10</option><option>Class 11</option><option>Class 12</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Exam Type</label>
+            <select id="resultExam" required>
+              <option value="">Select Exam</option>
+              <option>First Term</option><option>Second Term</option><option>Final Exam</option>
+              <option>Mid Term</option><option>Unit Test</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Grade</label>
+            <select id="resultGrade" required>
+              <option>A+</option><option>A</option><option>B+</option><option>B</option>
+              <option>C+</option><option>C</option><option>D</option><option>F</option>
+            </select>
+          </div>
+          <div class="form-group"><label>Percentage (0–100)</label><input type="number" id="resultPercentage" min="0" max="100" required /></div>
+        </div>
+        <div class="form-group"><label>Remarks (optional)</label><textarea id="resultRemarks" rows="3" placeholder="Teacher's remarks…"></textarea></div>
+        <div class="modal-actions">
+          <button type="button" onclick="closeModal('addResultModal')" class="btn btn-secondary">Cancel</button>
+          <button type="submit" class="btn btn-primary"><i class="fas fa-save"></i> Save Result</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Add/Edit Teacher -->
+  <div id="addTeacherModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="teacherModalTitle">Add Teacher</h3>
+        <button onclick="closeModal('addTeacherModal')" class="modal-close">&times;</button>
+      </div>
+      <form id="teacherForm" onsubmit="handleTeacherSubmit(event)">
+        <input type="hidden" id="teacherId" />
+        <div class="form-group"><label>Full Name</label><input type="text" id="teacherName" required /></div>
+        <div class="form-row">
+          <div class="form-group"><label>Subject</label><input type="text" id="teacherSubject" required /></div>
+          <div class="form-group"><label>Qualification</label><input type="text" id="teacherQualification" required /></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>Experience (Years)</label><input type="number" id="teacherExperience" min="0" required /></div>
+          <div class="form-group"><label>Email</label><input type="email" id="teacherEmail" required /></div>
+        </div>
+        <div class="form-group"><label>Bio</label><textarea id="teacherBio" rows="3" required></textarea></div>
+        <div class="form-group"><label>Photo URL <span style="color:var(--gray-400);font-weight:400;">(optional)</span></label><input type="url" id="teacherPhoto" placeholder="https://example.com/photo.jpg" /></div>
+        <div class="modal-actions">
+          <button type="button" onclick="closeModal('addTeacherModal')" class="btn btn-secondary">Cancel</button>
+          <button type="submit" class="btn btn-primary"><i class="fas fa-save"></i> Save Teacher</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Add/Edit Class -->
+  <div id="addClassModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="classModalTitle">Add Class</h3>
+        <button onclick="closeModal('addClassModal')" class="modal-close">&times;</button>
+      </div>
+      <form id="classForm" onsubmit="handleClassSubmit(event)">
+        <input type="hidden" id="classId" />
+        <div class="form-group"><label>Class Name</label><input type="text" id="className" placeholder="e.g. Class 10 — Science" required /></div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Grade Level</label>
+            <select id="classGrade" required>
+              <option value="1">Class 1</option><option value="2">Class 2</option><option value="3">Class 3</option>
+              <option value="4">Class 4</option><option value="5">Class 5</option><option value="6">Class 6</option>
+              <option value="7">Class 7</option><option value="8">Class 8</option><option value="9">Class 9</option>
+              <option value="10">Class 10</option><option value="11">Class 11</option><option value="12">Class 12</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Section</label>
+            <select id="classSection" required>
+              <option value="A">Section A</option><option value="B">Section B</option>
+              <option value="C">Section C</option><option value="D">Section D</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>Class Teacher</label><input type="text" id="classTeacher" required /></div>
+          <div class="form-group"><label>Capacity</label><input type="number" id="classCapacity" min="1" max="100" required /></div>
+        </div>
+        <div class="form-group"><label>Description</label><textarea id="classDescription" rows="3" required></textarea></div>
+        <div class="form-group"><label>Subjects <span style="color:var(--gray-400);font-weight:400;">(comma-separated)</span></label><input type="text" id="classSubjects" placeholder="Math, Science, English, History" required /></div>
+        <div class="modal-actions">
+          <button type="button" onclick="closeModal('addClassModal')" class="btn btn-secondary">Cancel</button>
+          <button type="submit" class="btn btn-primary"><i class="fas fa-save"></i> Save Class</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Delete Confirmation -->
+  <div id="deleteModal" class="modal">
+    <div class="modal-content modal-small">
+      <div class="modal-header">
+        <h3><i class="fas fa-exclamation-triangle" style="color:var(--danger);margin-right:8px;"></i>Confirm Delete</h3>
+        <button onclick="closeModal('deleteModal')" class="modal-close">&times;</button>
+      </div>
+      <div class="delete-confirm-body">
+        <p>Are you sure you want to delete this item? <strong>This action cannot be undone.</strong></p>
+        <div class="modal-actions">
+          <button onclick="closeModal('deleteModal')" class="btn btn-secondary">Cancel</button>
+          <button id="confirmDeleteBtn" class="btn btn-danger"><i class="fas fa-trash"></i> Delete</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Firebase -->
+  <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-firestore-compat.js"></script>
+  <script>
+    const firebaseConfig = {
+      projectId:         "modern-school-db-829375",
+      appId:             "1:1007586729637:web:0266b0fb25cc730819f74c",
+      storageBucket:     "modern-school-db-829375.firebasestorage.app",
+      apiKey:            "AIzaSyBLLNdlmfxhFu1Vy6l1oVM486Z6FxT3B88",
+      authDomain:        "modern-school-db-829375.firebaseapp.com",
+      messagingSenderId: "1007586729637"
+    };
+    firebase.initializeApp(firebaseConfig);
+    const db = firebase.firestore();
+  </script>
+  <script src="data.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>
