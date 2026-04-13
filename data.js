@@ -48,22 +48,48 @@ const SEED_DATA = {
 // ── App Data Cache ───────────────────────────────
 let appData = null;
 
-// ── Load from Firestore ──────────────────────────
+// ── Real-time change callbacks ────────────────────
+const _dataChangeCallbacks = [];
+let _firestoreUnsubscribe  = null;
+
+function onDataChange(cb) { _dataChangeCallbacks.push(cb); }
+function _notifyDataChange() { _dataChangeCallbacks.forEach(cb => cb()); }
+
+// ── Load from Firestore (with onSnapshot) ─────────
 async function loadAppData() {
+  const docRef = db.collection(FIRESTORE_COL).doc(FIRESTORE_DOC);
+
+  // Clean up any previous listener
+  if (_firestoreUnsubscribe) { _firestoreUnsubscribe(); _firestoreUnsubscribe = null; }
+
+  // Ensure document exists (seed on first visit)
   try {
-    const docRef  = db.collection(FIRESTORE_COL).doc(FIRESTORE_DOC);
-    const docSnap = await docRef.get();
-    if (docSnap.exists) {
-      appData = docSnap.data();
-    } else {
+    const snap = await docRef.get();
+    if (!snap.exists) {
       appData = JSON.parse(JSON.stringify(SEED_DATA));
       await docRef.set(appData);
     }
   } catch (e) {
     console.warn('Firestore unavailable, using seed data:', e);
     appData = JSON.parse(JSON.stringify(SEED_DATA));
+    return appData;
   }
-  return appData;
+
+  // Set up real-time listener; resolve promise on first snapshot
+  return new Promise((resolve) => {
+    let firstCall = true;
+    _firestoreUnsubscribe = docRef.onSnapshot(
+      snap => {
+        if (snap.exists) appData = snap.data();
+        if (firstCall) { firstCall = false; resolve(appData); }
+        else { _notifyDataChange(); }
+      },
+      err => {
+        console.warn('onSnapshot error:', err);
+        if (firstCall) { firstCall = false; resolve(appData || JSON.parse(JSON.stringify(SEED_DATA))); }
+      }
+    );
+  });
 }
 
 // ── Save to Firestore ────────────────────────────
@@ -169,6 +195,32 @@ function addMessage(message) {
 }
 
 function deleteMessage(id) { appData.messages = appData.messages.filter(m => m.id !== id); saveAppData(); }
+
+// ── Admissions ────────────────────────────────────
+function getAdmissions() { return (appData || {}).admissions || []; }
+
+function addAdmission(admission) {
+  if (!appData.admissions) appData.admissions = [];
+  admission.id     = Date.now();
+  admission.date   = new Date().toISOString();
+  admission.status = 'Pending';
+  const dateStr    = new Date().toISOString().slice(0, 10).replace(/-/g, '');
+  admission.refNo  = `SA-ADM-${dateStr}-${String(admission.id).slice(-4)}`;
+  appData.admissions.unshift(admission);
+  saveAppData();
+  return admission;
+}
+
+function updateAdmissionStatus(id, status) {
+  const idx = (appData.admissions || []).findIndex(a => a.id === id);
+  if (idx !== -1) { appData.admissions[idx].status = status; saveAppData(); return appData.admissions[idx]; }
+  return null;
+}
+
+function deleteAdmission(id) {
+  appData.admissions = (appData.admissions || []).filter(a => a.id !== id);
+  saveAppData();
+}
 
 // ── Admin Auth ───────────────────────────────────
 function getAdmin() { return (appData || {}).admin || { username: 'admin', password: 'admin123' }; }

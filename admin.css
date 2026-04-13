@@ -246,6 +246,59 @@
   .settings-grid { grid-template-columns: 1fr; }
   .admin-content { padding: 20px 16px; }
 }
+/* ── Admin Pagination ── */
+.pagination-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 16px 0 4px;
+  border-top: 1px solid var(--gray-200);
+  margin-top: 4px;
+}
+.pag-info { font-size: 0.82rem; color: var(--gray-500); }
+.pag-controls { display: flex; align-items: center; gap: 4px; }
+.pag-btn {
+  min-width: 32px; height: 32px;
+  padding: 0 8px;
+  background: var(--white);
+  border: 1px solid var(--gray-200);
+  border-radius: var(--radius-sm);
+  color: var(--gray-700);
+  font-size: 0.82rem;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.2s;
+}
+.pag-btn:hover:not(:disabled) { background: var(--blue-pale); border-color: var(--blue); color: var(--blue); }
+.pag-btn.active { background: var(--blue); border-color: var(--blue); color: #fff; font-weight: 700; }
+.pag-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+.pag-ellipsis { color: var(--gray-400); padding: 0 2px; font-size: 0.82rem; }
+
+/* ── Photo Upload ── */
+.photo-upload-group {
+  display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+}
+.photo-upload-group input[type="file"] { display: none; }
+.photo-upload-label {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 8px 14px;
+  background: var(--blue-pale);
+  color: var(--blue);
+  border: 1px dashed var(--blue);
+  border-radius: var(--radius-sm);
+  font-size: 0.85rem; font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+.photo-upload-label:hover { background: var(--blue); color: #fff; }
+.photo-upload-name { font-size: 0.8rem; color: var(--gray-500); }
+
+/* ── Login error (visible by default, empty = no height) ── */
+.login-error:empty { display: none; }
+
 @media (max-width: 480px) {
   .stats-grid { grid-template-columns: 1fr; }
   .quick-actions { grid-template-columns: 1fr; }

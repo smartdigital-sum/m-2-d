@@ -34,7 +34,7 @@
           <input type="password" id="adminPassword" placeholder="Enter password" required autocomplete="current-password"
                  onkeydown="if(event.key==='Enter') document.getElementById('loginForm').requestSubmit()" />
         </div>
-        <div id="loginError" class="login-error" style="display:none;"></div>
+        <div id="loginError" class="login-error"></div>
         <button type="submit" class="btn btn-primary btn-block" style="margin-top:8px;">
           <i class="fas fa-sign-in-alt"></i> Sign In
         </button>
@@ -73,6 +73,12 @@
             <a href="#messages" onclick="showSection('messages'); return false;">
               <i class="fas fa-envelope"></i><span>Messages</span>
               <span id="messageBadge" class="badge" style="display:none;">0</span>
+            </a>
+          </li>
+          <li>
+            <a href="#admissions" onclick="showSection('admissions'); return false;">
+              <i class="fas fa-file-alt"></i><span>Admissions</span>
+              <span id="admissionsBadge" class="badge" style="display:none;">0</span>
             </a>
           </li>
         </ul>
@@ -125,6 +131,10 @@
               <div class="stat-icon"><i class="fas fa-envelope"></i></div>
               <div class="stat-info"><span class="stat-value" id="totalMessages">0</span><span class="stat-label">Messages</span></div>
             </div>
+            <div class="stat-card">
+              <div class="stat-icon" style="background:linear-gradient(135deg,#10b981,#059669);"><i class="fas fa-file-alt"></i></div>
+              <div class="stat-info"><span class="stat-value" id="totalAdmissions">0</span><span class="stat-label">Admissions</span></div>
+            </div>
           </div>
 
           <div class="dashboard-grid">
@@ -168,6 +178,7 @@
               <tbody id="noticesTableBody"></tbody>
             </table>
           </div>
+          <div class="pagination-bar" id="noticesPagination"></div>
         </section>
 
         <!-- ── RESULTS ── -->
@@ -184,6 +195,7 @@
               <tbody id="resultsTableBody"></tbody>
             </table>
           </div>
+          <div class="pagination-bar" id="resultsPagination"></div>
         </section>
 
         <!-- ── TEACHERS ── -->
@@ -205,6 +217,14 @@
         <!-- ── MESSAGES ── -->
         <section id="section-messages" class="admin-section" style="display:none;">
           <div class="messages-container" id="messagesContainer"></div>
+        </section>
+
+        <!-- ── ADMISSIONS ── -->
+        <section id="section-admissions" class="admin-section" style="display:none;">
+          <div class="section-toolbar">
+            <span style="color:var(--gray-500);font-size:0.9rem;"><i class="fas fa-info-circle"></i> Admission applications submitted through the public website appear here.</span>
+          </div>
+          <div id="admissionsContainer"></div>
         </section>
 
         <!-- ── SETTINGS ── -->
@@ -348,7 +368,19 @@
           <div class="form-group"><label>Email</label><input type="email" id="teacherEmail" required /></div>
         </div>
         <div class="form-group"><label>Bio</label><textarea id="teacherBio" rows="3" required></textarea></div>
-        <div class="form-group"><label>Photo URL <span style="color:var(--gray-400);font-weight:400;">(optional)</span></label><input type="url" id="teacherPhoto" placeholder="https://example.com/photo.jpg" /></div>
+        <div class="form-group">
+          <label>Teacher Photo <span style="color:var(--gray-400);font-weight:400;">(optional)</span></label>
+          <div class="photo-upload-group">
+            <input type="file" id="teacherPhotoFile" accept="image/*" onchange="previewTeacherPhoto(this)">
+            <label for="teacherPhotoFile" class="photo-upload-label"><i class="fas fa-upload"></i> Upload Photo</label>
+            <span id="teacherPhotoFileName" class="photo-upload-name">No file chosen</span>
+          </div>
+          <div id="teacherPhotoPreview" style="display:none;margin-top:8px;">
+            <img id="teacherPhotoPreviewImg" src="" alt="" style="width:72px;height:72px;object-fit:cover;border-radius:50%;border:2px solid var(--gray-200);">
+          </div>
+          <p style="margin-top:6px;font-size:0.78rem;color:var(--gray-400);">Or paste a direct photo URL:</p>
+          <input type="url" id="teacherPhoto" placeholder="https://example.com/photo.jpg" style="margin-top:4px;" />
+        </div>
         <div class="modal-actions">
           <button type="button" onclick="closeModal('addTeacherModal')" class="btn btn-secondary">Cancel</button>
           <button type="submit" class="btn btn-primary"><i class="fas fa-save"></i> Save Teacher</button>
@@ -418,7 +450,9 @@
 
   <!-- Firebase -->
   <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-storage-compat.js"></script>
   <script>
     const firebaseConfig = {
       projectId:         "modern-school-db-829375",
@@ -429,7 +463,9 @@
       messagingSenderId: "1007586729637"
     };
     firebase.initializeApp(firebaseConfig);
-    const db = firebase.firestore();
+    const db      = firebase.firestore();
+    const auth    = firebase.auth();
+    const storage = firebase.storage();
   </script>
   <script src="data.js"></script>
   <script src="admin.js"></script>

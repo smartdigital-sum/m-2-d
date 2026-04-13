@@ -33,6 +33,9 @@
           <li><a href="#results">Results</a></li>
           <li><a href="#teachers">Teachers</a></li>
           <li><a href="#classes">Classes</a></li>
+          <li><a href="#fees">Fees</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+          <li><a href="#admissions">Admissions</a></li>
           <li><a href="#contact">Contact</a></li>
           <li><a href="admin.html" class="admin-link"><i class="fas fa-lock"></i> Admin</a></li>
         </ul>
@@ -77,7 +80,7 @@
   <section id="about" class="about">
     <div class="container">
       <div class="section-header">
-        <span class="eyebrow">Who We Are</span>
+        <span class="section-eyebrow">Who We Are</span>
         <h2>About Our School</h2>
         <p>Discover what makes Springfield Academy a centre of excellence</p>
         <div class="divider"></div>
@@ -111,7 +114,7 @@
   <section id="notices" class="notices">
     <div class="container">
       <div class="section-header">
-        <span class="eyebrow">Latest Updates</span>
+        <span class="section-eyebrow">Latest Updates</span>
         <h2>Notice Board</h2>
         <p>Stay informed with the latest school announcements and updates</p>
         <div class="divider"></div>
@@ -124,7 +127,7 @@
   <section id="results" class="results">
     <div class="container">
       <div class="section-header">
-        <span class="eyebrow">Academic Performance</span>
+        <span class="section-eyebrow">Academic Performance</span>
         <h2>Student Results</h2>
         <p>Check your child's academic performance by entering their unique Student ID</p>
         <div class="divider"></div>
@@ -144,7 +147,7 @@
   <section id="teachers" class="teachers">
     <div class="container">
       <div class="section-header">
-        <span class="eyebrow">Meet the Team</span>
+        <span class="section-eyebrow">Meet the Team</span>
         <h2>Our Expert Faculty</h2>
         <p>Dedicated professionals committed to inspiring the next generation of leaders</p>
         <div class="divider"></div>
@@ -157,7 +160,7 @@
   <section id="classes" class="classes">
     <div class="container">
       <div class="section-header">
-        <span class="eyebrow">Academic Programmes</span>
+        <span class="section-eyebrow">Academic Programmes</span>
         <h2>Classes &amp; Programmes</h2>
         <p>Explore our structured academic programmes designed for every learner</p>
         <div class="divider"></div>
@@ -166,38 +169,365 @@
     </div>
   </section>
 
+  <!-- Fee Structure -->
+  <section id="fees" class="fees">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-eyebrow">Transparent Pricing</span>
+        <h2>Fee Structure</h2>
+        <p>Affordable, world-class education — no hidden charges</p>
+        <div class="divider"></div>
+      </div>
+      <div class="fees-grid">
+        <div class="fee-card reveal">
+          <div class="fee-card-header">
+            <div class="fee-icon"><i class="fas fa-seedling"></i></div>
+            <h3>Primary</h3>
+            <p>Classes 1 – 5</p>
+          </div>
+          <div class="fee-amount">₹<span>2,500</span><small>/month</small></div>
+          <ul class="fee-list">
+            <li><i class="fas fa-check"></i> Tuition Fee</li>
+            <li><i class="fas fa-check"></i> Smart Class Access</li>
+            <li><i class="fas fa-check"></i> Library Access</li>
+            <li><i class="fas fa-check"></i> Basic Extracurriculars</li>
+            <li><i class="fas fa-check"></i> School Diary</li>
+          </ul>
+          <a href="#contact" class="btn btn-outline fee-cta">Enquire Now</a>
+        </div>
+        <div class="fee-card fee-card-featured reveal">
+          <div class="fee-badge">Most Enrolled</div>
+          <div class="fee-card-header">
+            <div class="fee-icon"><i class="fas fa-book-open"></i></div>
+            <h3>Middle School</h3>
+            <p>Classes 6 – 8</p>
+          </div>
+          <div class="fee-amount">₹<span>3,500</span><small>/month</small></div>
+          <ul class="fee-list">
+            <li><i class="fas fa-check"></i> All Primary Benefits</li>
+            <li><i class="fas fa-check"></i> Computer &amp; Science Lab</li>
+            <li><i class="fas fa-check"></i> Advanced Extracurriculars</li>
+            <li><i class="fas fa-check"></i> Career Orientation</li>
+            <li><i class="fas fa-check"></i> Annual Trip</li>
+          </ul>
+          <a href="#contact" class="btn btn-primary fee-cta">Enquire Now</a>
+        </div>
+        <div class="fee-card reveal">
+          <div class="fee-card-header">
+            <div class="fee-icon"><i class="fas fa-graduation-cap"></i></div>
+            <h3>Secondary</h3>
+            <p>Classes 9 – 12</p>
+          </div>
+          <div class="fee-amount">₹<span>4,500</span><small>/month</small></div>
+          <ul class="fee-list">
+            <li><i class="fas fa-check"></i> All Middle Benefits</li>
+            <li><i class="fas fa-check"></i> Specialised Subject Labs</li>
+            <li><i class="fas fa-check"></i> Board Exam Preparation</li>
+            <li><i class="fas fa-check"></i> Career Counselling</li>
+            <li><i class="fas fa-check"></i> Mock Examinations</li>
+          </ul>
+          <a href="#contact" class="btn btn-outline fee-cta">Enquire Now</a>
+        </div>
+      </div>
+      <p class="fees-note"><i class="fas fa-info-circle"></i> Annual registration fee (₹1,500), sports fee (₹500/year), and lab fee (₹800/year for Class 6+) are charged separately. Contact the office for exact figures.</p>
+    </div>
+  </section>
+
+  <!-- Gallery -->
+  <section id="gallery" class="gallery">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-eyebrow">Campus Life</span>
+        <h2>Our Campus</h2>
+        <p>A glimpse of the vibrant learning environment at Springfield Academy</p>
+        <div class="divider"></div>
+      </div>
+      <div class="gallery-grid" id="galleryGrid">
+        <div class="gallery-item reveal" onclick="openGallery(0)">
+          <img src="https://images.unsplash.com/photo-1577896851231-70ef18881754?w=600&auto=format&fit=crop&q=80" alt="Smart Classrooms" loading="lazy">
+          <div class="gallery-overlay"><i class="fas fa-expand-alt"></i><span>Smart Classrooms</span></div>
+        </div>
+        <div class="gallery-item reveal" onclick="openGallery(1)">
+          <img src="https://images.unsplash.com/photo-1532094349884-543bc11b234d?w=600&auto=format&fit=crop&q=80" alt="Digital Library" loading="lazy">
+          <div class="gallery-overlay"><i class="fas fa-expand-alt"></i><span>Digital Library</span></div>
+        </div>
+        <div class="gallery-item reveal" onclick="openGallery(2)">
+          <img src="https://images.unsplash.com/photo-1564415315949-27aa52c7e48b?w=600&auto=format&fit=crop&q=80" alt="Computer Lab" loading="lazy">
+          <div class="gallery-overlay"><i class="fas fa-expand-alt"></i><span>Computer Lab</span></div>
+        </div>
+        <div class="gallery-item reveal" onclick="openGallery(3)">
+          <img src="https://images.unsplash.com/photo-1576669801775-ff43c5b52bf4?w=600&auto=format&fit=crop&q=80" alt="Science Lab" loading="lazy">
+          <div class="gallery-overlay"><i class="fas fa-expand-alt"></i><span>Science Lab</span></div>
+        </div>
+        <div class="gallery-item reveal" onclick="openGallery(4)">
+          <img src="https://images.unsplash.com/photo-1541534741688-6078c6bfb5c5?w=600&auto=format&fit=crop&q=80" alt="Sports Arena" loading="lazy">
+          <div class="gallery-overlay"><i class="fas fa-expand-alt"></i><span>Sports Arena</span></div>
+        </div>
+        <div class="gallery-item reveal" onclick="openGallery(5)">
+          <img src="https://images.unsplash.com/photo-1593013820725-ca0b60765fcb?w=600&auto=format&fit=crop&q=80" alt="Auditorium" loading="lazy">
+          <div class="gallery-overlay"><i class="fas fa-expand-alt"></i><span>Auditorium</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery Lightbox -->
+  <div id="galleryLightbox" class="gallery-lightbox" role="dialog" aria-modal="true" aria-label="Image viewer">
+    <button class="glb-close" onclick="closeGallery()" aria-label="Close"><i class="fas fa-times"></i></button>
+    <button class="glb-prev" onclick="galleryNav(-1)" aria-label="Previous"><i class="fas fa-chevron-left"></i></button>
+    <div class="glb-content">
+      <img id="glbImg" src="" alt="">
+      <div id="glbCaption" class="glb-caption"></div>
+      <div id="glbCounter" class="glb-counter"></div>
+    </div>
+    <button class="glb-next" onclick="galleryNav(1)" aria-label="Next"><i class="fas fa-chevron-right"></i></button>
+  </div>
+
+  <!-- Admissions -->
+  <section id="admissions" class="admissions-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-eyebrow">Join Our Family</span>
+        <h2>Admissions Open 2024–25</h2>
+        <p>Begin your child's journey to excellence at Springfield Academy</p>
+        <div class="divider"></div>
+      </div>
+      <div class="adm-process-grid">
+        <div class="adm-process-card reveal">
+          <div class="adm-process-num">01</div>
+          <div class="adm-process-icon"><i class="fas fa-file-alt"></i></div>
+          <h3>Apply Online</h3>
+          <p>Fill our simple online application form with basic student and parent details.</p>
+        </div>
+        <div class="adm-process-card reveal">
+          <div class="adm-process-num">02</div>
+          <div class="adm-process-icon"><i class="fas fa-search"></i></div>
+          <h3>Review Process</h3>
+          <p>Our admissions team reviews each application within 3–5 working days.</p>
+        </div>
+        <div class="adm-process-card reveal">
+          <div class="adm-process-num">03</div>
+          <div class="adm-process-icon"><i class="fas fa-phone-alt"></i></div>
+          <h3>Get Notified</h3>
+          <p>You'll receive confirmation via phone and email with next steps and joining instructions.</p>
+        </div>
+      </div>
+      <div class="adm-cta-wrap">
+        <button onclick="openAdmissionModal()" class="btn btn-primary btn-lg">
+          <i class="fas fa-paper-plane"></i> Apply for Admission
+        </button>
+        <p class="adm-cta-sub">
+          For direct enquiries, call <strong>+1 (555) 123-4567</strong> or
+          <a href="https://wa.me/15551234567?text=Hello%2C%20I%20have%20an%20admissions%20enquiry." target="_blank" rel="noopener">WhatsApp us</a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Admission Modal (Multi-Step) -->
+  <div id="admissionModal" class="adm-modal-overlay" role="dialog" aria-modal="true" aria-label="Admission application">
+    <div class="adm-modal-box">
+      <button onclick="closeAdmissionModal()" class="adm-modal-close" aria-label="Close"><i class="fas fa-times"></i></button>
+      <div class="adm-modal-header">
+        <h2><i class="fas fa-graduation-cap"></i> Admission Application</h2>
+        <p>Springfield Academy — Academic Year 2024–25</p>
+      </div>
+
+      <!-- Step Indicators -->
+      <div class="adm-steps">
+        <div class="adm-step active" id="admStep1Indicator">
+          <div class="adm-step-num">1</div>
+          <span>Student</span>
+        </div>
+        <div class="adm-step-line"></div>
+        <div class="adm-step" id="admStep2Indicator">
+          <div class="adm-step-num">2</div>
+          <span>Parent</span>
+        </div>
+        <div class="adm-step-line"></div>
+        <div class="adm-step" id="admStep3Indicator">
+          <div class="adm-step-num">3</div>
+          <span>Submit</span>
+        </div>
+      </div>
+
+      <!-- Step 1: Student Info -->
+      <div class="adm-panel" id="admPanel1">
+        <h3 class="adm-panel-title">Student Information</h3>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Full Name <span class="adm-req">*</span></label>
+            <input type="text" id="admStudentName" placeholder="Student's full name">
+          </div>
+          <div class="form-group">
+            <label>Date of Birth <span class="adm-req">*</span></label>
+            <input type="date" id="admDOB">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Gender <span class="adm-req">*</span></label>
+            <select id="admGender">
+              <option value="">Select Gender</option>
+              <option>Male</option><option>Female</option><option>Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Class Applying For <span class="adm-req">*</span></label>
+            <select id="admClass">
+              <option value="">Select Class</option>
+              <option>Pre-KG</option><option>KG</option>
+              <option>Class 1</option><option>Class 2</option><option>Class 3</option>
+              <option>Class 4</option><option>Class 5</option><option>Class 6</option>
+              <option>Class 7</option><option>Class 8</option><option>Class 9</option>
+              <option>Class 10</option><option>Class 11</option><option>Class 12</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Previous School <span class="adm-optional">(optional)</span></label>
+          <input type="text" id="admPrevSchool" placeholder="If transferring from another school">
+        </div>
+        <div class="adm-nav">
+          <span></span>
+          <button onclick="admNextStep(1)" class="btn btn-primary">Next <i class="fas fa-arrow-right"></i></button>
+        </div>
+      </div>
+
+      <!-- Step 2: Parent Info -->
+      <div class="adm-panel" id="admPanel2" style="display:none;">
+        <h3 class="adm-panel-title">Parent / Guardian Information</h3>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Parent / Guardian Name <span class="adm-req">*</span></label>
+            <input type="text" id="admParentName" placeholder="Full name">
+          </div>
+          <div class="form-group">
+            <label>Relationship <span class="adm-req">*</span></label>
+            <select id="admRelation">
+              <option value="">Select</option>
+              <option>Father</option><option>Mother</option><option>Guardian</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Mobile Number <span class="adm-req">*</span></label>
+            <input type="tel" id="admPhone" placeholder="+1 (555) 000-0000">
+          </div>
+          <div class="form-group">
+            <label>Email Address <span class="adm-req">*</span></label>
+            <input type="email" id="admEmail" placeholder="parent@example.com">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Residential Address <span class="adm-req">*</span></label>
+          <textarea id="admAddress" rows="3" placeholder="House/Flat No., Street, City, Postcode"></textarea>
+        </div>
+        <div class="adm-nav">
+          <button onclick="admPrevStep(2)" class="btn btn-secondary"><i class="fas fa-arrow-left"></i> Back</button>
+          <button onclick="admNextStep(2)" class="btn btn-primary">Next <i class="fas fa-arrow-right"></i></button>
+        </div>
+      </div>
+
+      <!-- Step 3: Extra Info + Submit -->
+      <div class="adm-panel" id="admPanel3" style="display:none;">
+        <h3 class="adm-panel-title">Additional Details</h3>
+        <div class="form-group">
+          <label>Medical Conditions / Special Needs <span class="adm-optional">(optional)</span></label>
+          <textarea id="admMedical" rows="2" placeholder="Any allergies, disabilities, or conditions we should know"></textarea>
+        </div>
+        <div class="form-group">
+          <label>How did you hear about us? <span class="adm-req">*</span></label>
+          <select id="admSource">
+            <option value="">Select</option>
+            <option>School Website</option><option>Friend / Relative</option>
+            <option>Social Media</option><option>Advertisement</option><option>Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Additional Message <span class="adm-optional">(optional)</span></label>
+          <textarea id="admMessage" rows="3" placeholder="Any questions or special requests"></textarea>
+        </div>
+        <div class="adm-nav">
+          <button onclick="admPrevStep(3)" class="btn btn-secondary"><i class="fas fa-arrow-left"></i> Back</button>
+          <button onclick="submitAdmission()" class="btn btn-primary" id="admSubmitBtn">
+            <i class="fas fa-paper-plane"></i> Submit Application
+          </button>
+        </div>
+      </div>
+
+      <!-- Step 4: Success -->
+      <div class="adm-panel" id="admPanel4" style="display:none;">
+        <div class="adm-success">
+          <div class="adm-success-icon"><i class="fas fa-check-circle"></i></div>
+          <h3>Application Submitted!</h3>
+          <p>Your admission application has been received. Our team will contact you within <strong>3–5 working days</strong>.</p>
+          <div class="adm-refno-box">
+            Reference No: <strong id="admRefNo"></strong>
+          </div>
+          <button onclick="closeAdmissionModal()" class="btn btn-primary" style="margin-top:1.5rem;">
+            <i class="fas fa-times"></i> Close
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
   <!-- Contact -->
   <section id="contact" class="contact">
     <div class="container">
       <div class="section-header">
-        <span class="eyebrow">Get In Touch</span>
+        <span class="section-eyebrow">Get In Touch</span>
         <h2>Contact Us</h2>
         <p>We'd love to hear from you. Reach out for admissions, queries, or feedback</p>
         <div class="divider"></div>
       </div>
       <div class="contact-grid">
         <div class="contact-info">
-          <div class="contact-item">
-            <div class="contact-item-icon"><i class="fas fa-map-marker-alt"></i></div>
-            <div><h4>Address</h4><p>123 Education Street, Springfield, ST 12345</p></div>
+          <div class="contact-info-header">
+            <h3>Get in Touch</h3>
+            <p>Our team is here to help and answer any question you might have.</p>
           </div>
-          <div class="contact-item">
-            <div class="contact-item-icon"><i class="fas fa-phone"></i></div>
-            <div><h4>Phone</h4><p>+1 (555) 123-4567</p></div>
-          </div>
-          <div class="contact-item">
-            <div class="contact-item-icon"><i class="fas fa-envelope"></i></div>
-            <div>
-              <h4>Email</h4>
-              <a data-email-user="info" data-email-domain="springfieldacademy.edu"></a>
+          <div class="contact-items">
+            <div class="contact-item">
+              <div class="contact-item-icon"><i class="fas fa-map-marker-alt"></i></div>
+              <div class="contact-item-text"><h4>Address</h4><p>123 Education Street, Springfield, ST 12345</p></div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-item-icon"><i class="fas fa-phone"></i></div>
+              <div class="contact-item-text"><h4>Phone</h4><p>+1 (555) 123-4567</p></div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-item-icon"><i class="fas fa-envelope"></i></div>
+              <div class="contact-item-text">
+                <h4>Email</h4>
+                <a data-email-user="info" data-email-domain="springfieldacademy.edu"></a>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-item-icon"><i class="fas fa-clock"></i></div>
+              <div class="contact-item-text"><h4>Office Hours</h4><p>Monday – Friday &nbsp;·&nbsp; 8:00 AM – 4:00 PM</p></div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-item-icon" style="background:linear-gradient(135deg,#25D366,#128C7E);">
+                <i class="fab fa-whatsapp"></i>
+              </div>
+              <div class="contact-item-text">
+                <h4>WhatsApp</h4>
+                <a href="https://wa.me/15551234567?text=Hello%2C%20I%20have%20an%20enquiry%20about%20Springfield%20Academy." target="_blank" rel="noopener" style="color:var(--blue);font-weight:600;">Chat with us now</a>
+              </div>
             </div>
           </div>
-          <div class="contact-item">
-            <div class="contact-item-icon"><i class="fas fa-clock"></i></div>
-            <div><h4>Office Hours</h4><p>Monday – Friday &nbsp;·&nbsp; 8:00 AM – 4:00 PM</p></div>
+          <div class="contact-map">
+            <iframe
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3505.089!2d77.2090!3d28.5355!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390ce2daa9eb4d0b%3A0x717971125923e5d!2sDelhi!5e0!3m2!1sen!2sin!4v1683884841968!5m2!1sen!2sin"
+              width="100%" height="220" style="border:0;border-radius:var(--radius-md);margin-top:1.25rem;" allowfullscreen loading="lazy" title="School Location Map">
+            </iframe>
           </div>
         </div>
-        <div class="contact-form-wrap">
+        <div class="contact-form-card">
           <form id="contactForm" onsubmit="handleContactSubmit(event)">
             <div class="form-row">
               <div class="form-group">
@@ -229,34 +559,43 @@
   <!-- Footer -->
   <footer class="footer">
     <div class="container">
-      <div class="footer-content">
+      <div class="footer-grid">
         <div class="footer-brand">
-          <div class="footer-brand-logo"><i class="fas fa-graduation-cap"></i><span>Springfield Academy</span></div>
+          <div class="footer-logo">
+            <div class="footer-logo-icon"><i class="fas fa-graduation-cap"></i></div>
+            <div class="footer-logo-text"><strong>Springfield</strong><span>Academy</span></div>
+          </div>
           <p>Empowering students with world-class education and a nurturing environment for holistic development since 1999.</p>
-          <div class="social-icons">
+          <div class="footer-socials">
             <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
             <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
             <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
             <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
           </div>
         </div>
-        <div class="footer-links">
-          <h4>Quick Links</h4>
+        <div class="footer-col">
+          <h4>Explore</h4>
           <ul>
             <li><a href="#home">Home</a></li>
             <li><a href="#about">About Us</a></li>
             <li><a href="#notices">Notice Board</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul>
             <li><a href="#results">Student Results</a></li>
             <li><a href="#teachers">Our Faculty</a></li>
+            <li><a href="#admissions">Admissions</a></li>
             <li><a href="admin.html">Admin Panel</a></li>
           </ul>
         </div>
-        <div class="footer-social">
+        <div class="footer-col">
           <h4>Contact</h4>
-          <ul style="list-style:none;display:flex;flex-direction:column;gap:12px;">
-            <li style="color:#94a3b8;font-size:.9rem;display:flex;gap:10px;align-items:flex-start;"><i class="fas fa-map-marker-alt" style="color:var(--gold);margin-top:3px;flex-shrink:0;"></i>123 Education Street, Springfield, ST 12345</li>
-            <li style="font-size:.9rem;display:flex;gap:10px;align-items:center;"><i class="fas fa-phone" style="color:var(--gold);flex-shrink:0;"></i><a href="tel:+15551234567" style="color:#94a3b8;">+1 (555) 123-4567</a></li>
-            <li style="font-size:.9rem;display:flex;gap:10px;align-items:center;"><i class="fas fa-envelope" style="color:var(--gold);flex-shrink:0;"></i><a data-email-user="info" data-email-domain="springfieldacademy.edu" style="color:#94a3b8;"></a></li>
+          <ul>
+            <li><i class="fas fa-map-marker-alt" style="color:var(--gold);margin-right:8px;"></i>123 Education Street</li>
+            <li><i class="fas fa-phone" style="color:var(--gold);margin-right:8px;"></i>+1 (555) 123-4567</li>
+            <li><i class="fas fa-envelope" style="color:var(--gold);margin-right:8px;"></i><a data-email-user="info" data-email-domain="springfieldacademy.edu" style="color:rgba(255,255,255,0.65);"></a></li>
           </ul>
         </div>
       </div>
@@ -266,9 +605,28 @@
     </div>
   </footer>
 
+  <!-- WhatsApp Floating Button -->
+  <a href="https://wa.me/15551234567?text=Hello%2C%20I%20have%20an%20enquiry%20about%20Springfield%20Academy."
+     class="whatsapp-fab" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+    <i class="fab fa-whatsapp"></i>
+    <span class="whatsapp-fab-tip">Chat with us</span>
+  </a>
+
   <!-- Firebase -->
   <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-firestore-compat.js"></script>
+  <script>
+    const firebaseConfig = {
+      apiKey:            "AIzaSyDemoKeyForSpringfield12345",
+      authDomain:        "modern-school-db-829375.firebaseapp.com",
+      projectId:         "modern-school-db-829375",
+      storageBucket:     "modern-school-db-829375.firebasestorage.app",
+      messagingSenderId: "1234567890",
+      appId:             "1:12345:web:abcdef"
+    };
+    firebase.initializeApp(firebaseConfig);
+    const db = firebase.firestore();
+  </script>
   <script src="data.js"></script>
   <script src="main.js"></script>
 </body>
